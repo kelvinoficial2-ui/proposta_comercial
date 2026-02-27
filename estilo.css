@@ -1,0 +1,117 @@
+/* Reset Básico */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #e0e0e0; font-family: 'Segoe UI', Calibri, sans-serif; }
+
+/* Configuração da Folha A4 */
+.folha {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: white;
+    padding: 25mm 20mm;
+    position: relative;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Marca d'água centralizada */
+.bg-logo-central {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 450px;
+    opacity: 0.07;
+    z-index: 0;
+}
+
+/* Cabeçalho */
+.header-oficial {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #2c3e50;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+    z-index: 1;
+}
+
+.logo-superior { height: 65px; width: auto; }
+
+.titulo-documento { text-align: center; color: #2c3e50; }
+.titulo-documento h1 { font-size: 22px; letter-spacing: 2px; }
+.titulo-documento p { font-size: 14px; text-transform: uppercase; color: #7f8c8d; }
+
+/* Conteúdo */
+.conteudo-principal { z-index: 1; flex-grow: 1; }
+
+.info-cliente { margin-bottom: 30px; font-size: 15px; border-left: 4px solid #2c3e50; padding-left: 15px; }
+
+/* Tabela Estilizada */
+.tabela-servicos { width: 100%; border-collapse: collapse; margin: 30px 0; }
+.tabela-servicos th { background: #2c3e50; color: white; padding: 12px; font-size: 12px; text-align: left; }
+.tabela-servicos td { padding: 15px 12px; border-bottom: 1px solid #eee; font-size: 14px; }
+/* Garante que o valor não quebre e fique alinhado à direita para leitura contábil */
+.txt-valor { 
+    color: #2c3e50; 
+    font-weight: 800; 
+    font-size: 18px; 
+    white-space: nowrap; /* Impede o número de ir para baixo do R$ */
+    text-align: right;   /* Alinha o valor à direita */
+    min-width: 120px;    /* Dá um espaço mínimo para o valor respirar */
+}
+
+/* Ajuste na tabela para comportar melhor o texto longo dos temas */
+.tabela-servicos td { 
+    padding: 15px 12px; 
+    border-bottom: 1px solid #eee; 
+    font-size: 14px; 
+    vertical-align: middle; /* Alinha o conteúdo no meio da altura da célula */
+}
+
+.center { text-align: center; }
+
+.observacoes { font-size: 12px; color: #7f8c8d; margin-top: 20px; font-style: italic; }
+
+/* Rodapé e Assinatura */
+.rodape-assinatura { margin-top: auto; padding-top: 40px; z-index: 1; }
+
+.assinatura-box { text-align: center; margin-bottom: 40px; }
+.linha-assinatura { width: 250px; border-top: 1px solid #2c3e50; margin: 0 auto 10px; }
+.nome-instrutor { font-weight: bold; font-size: 16px; color: #2c3e50; }
+.credencial { font-size: 13px; color: #7f8c8d; }
+
+.contatos-footer { display: flex; justify-content: center; gap: 30px; border-top: 1px solid #f0f0f0; padding-top: 20px; }
+.item-contato { display: flex; align-items: center; gap: 8px; }
+.item-contato img { width: 18px; height: 18px; }
+.item-contato span { font-size: 13px; color: #2c3e50; font-weight: 500; }
+
+/* Botão de Impressão */
+.btn-gerar {
+    position: fixed; bottom: 20px; right: 20px; padding: 15px 30px;
+    background: #27ae60; color: white; border: none; border-radius: 50px;
+    font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Regras de Impressão */
+@media print {
+    body { background: white; }
+    .folha { margin: 0; box-shadow: none; width: 100%; }
+    .no-print { display: none; }
+    @page { margin: 0; }
+}/* Estilo para a tela de preenchimento (index.html) */
+.container-form {
+    max-width: 500px;
+    margin: 50px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+.container-form h2 { color: #2c3e50; font-size: 18px; margin-bottom: 20px; text-align: center; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+.field { flex: 1; display: flex; flex-direction: column; margin-bottom: 15px; }
+.field label { font-size: 12px; font-weight: bold; color: #7f8c8d; margin-bottom: 5px; }
+.container-form input, .container-form select { padding: 10px; border: 1px solid #ddd; border-radius: 6px; }
+.btn-gerar-link { width: 100%; padding: 15px; background: #2c3e50; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+.btn-gerar-link:hover { background: #34495e; }

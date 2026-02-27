@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Proposta Comercial - Kelvin Santos</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="folha">
+        <img src="https://res.cloudinary.com/doo0fzoef/image/upload/v1772148234/Logo_skfgug.png" class="bg-logo-central">
+
+        <header class="header-oficial">
+            <img src="https://res.cloudinary.com/doo0fzoef/image/upload/v1772148682/1c7dfc70-56b2-4237-9ce0-3c156acae942.png" class="logo-superior">
+            <div class="titulo-documento">
+                <h1>PROPOSTA COMERCIAL</h1>
+                <p>Serviços de Instrução de Trânsito</p>
+            </div>
+            <img src="https://res.cloudinary.com/doo0fzoef/image/upload/v1772148661/c37cb4b5-9a92-42e6-af4a-ea97a39a6f1e.png" class="logo-superior">
+        </header>
+
+        <main class="conteudo-principal">
+            <div class="info-cliente">
+                <p><strong>CLIENTE:</strong> <span id="view-cliente"></span></p>
+                <p><strong>DATA DE EMISSÃO:</strong> <span id="view-data"></span></p>
+            </div>
+
+            <table class="tabela-servicos">
+                <thead>
+                    <tr>
+                        <th>DESCRIÇÃO DOS SERVIÇOS</th>
+                        <th>TURMAS</th>
+                        <th>TOTAL ALUNOS</th>
+                        <th>TOTAL FINAL</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="view-servico" class="txt-servico"></td>
+                        <td id="view-turmas" class="center"></td>
+                        <td id="view-totalAlunos" class="center"></td>
+                        <td id="view-total" class="txt-valor"></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="observacoes">
+                <p><strong>Nota:</strong> Esta proposta inclui todos os encargos e impostos declarados no ato do preenchimento.</p>
+            </div>
+        </main>
+
+        <footer class="rodape-assinatura">
+            <div class="assinatura-box">
+                <div class="linha-assinatura"></div>
+                <p class="nome-instrutor">Kelvin Jesus dos Santos</p>
+                <p class="credencial">Credencial Detran SP nº 112196</p>
+            </div>
+            
+            <div class="contatos-footer">
+                <div class="item-contato">
+                    <img src="https://res.cloudinary.com/doo0fzoef/image/upload/v1770586869/Gmail_qheg0s.png">
+                    <span>instrutorkelvinsantos@gmail.com</span>
+                </div>
+                <div class="item-contato">
+                    <img src="https://res.cloudinary.com/doo0fzoef/image/upload/v1772149184/zap_jfiuwu.png">
+                    <span>(11) 98363-9016</span>
+                </div>
+            </div>
+        </footer>
+        
+        <button onclick="window.print()" class="no-print btn-gerar">IMPRIMIR PROPOSTA</button>
+    </div>
+
+    <script>
+        const dados = JSON.parse(localStorage.getItem('propostaDados'));
+        if(dados) {
+            document.getElementById('view-cliente').innerText = dados.cliente.toUpperCase();
+            document.getElementById('view-data').innerText = new Date().toLocaleDateString('pt-BR');
+            document.getElementById('view-servico').innerText = dados.servico;
+            document.getElementById('view-turmas').innerText = dados.turmas;
+            document.getElementById('view-totalAlunos').innerText = dados.totalAlunos;
+            document.getElementById('view-total').innerText = 'R$ ' + dados.totalGeral.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+        }
+    </script>
+</body>
+</html>

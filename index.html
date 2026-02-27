@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Painel do Instrutor - Kelvin Santos</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="container-form">
+        <h2>SISTEMA DE PROPOSTAS - KELVIN SANTOS</h2>
+        <form id="propostaForm">
+            <div class="group">
+                <label>Nome do Cliente/Empresa:</label>
+                <input type="text" id="cliente" placeholder="Digite o nome do cliente" required>
+            </div>
+
+            <div class="group-row">
+                <div class="field">
+                    <label>Tipo de Aula:</label>
+                    <select id="tipoAula" onchange="alternarCampos()">
+                        <option value="Prática">Aula Prática</option>
+                        <option value="Teórica">Aula Teórica</option>
+                    </select>
+                </div>
+
+                <div id="campoPratica" class="field">
+                    <label>Categoria:</label>
+                    <select id="categoriaVeiculo">
+                        <option value="Carro">Carro</option>
+                        <option value="Moto">Moto</option>
+                        <option value="Caminhão">Caminhão</option>
+                        <option value="Ônibus">Ônibus</option>
+                    </select>
+                </div>
+
+                <div id="campoTeorica" class="field" style="display:none;">
+                    <label>Nível:</label>
+                    <select id="nivelTeorico">
+                        <option value="Básico">Básico</option>
+                        <option value="Avançado">Avançado</option>
+                        <option value="Específico">Específico</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="campoTemas" class="field" style="display:none; margin-top: -10px; margin-bottom: 15px;">
+                <label>Tema da Aula:</label>
+                <select id="temaAula">
+                    <option value="Direção Defensiva">Direção Defensiva</option>
+                    <option value="Direção Segura">Direção Segura</option>
+                    <option value="Direção Econômica">Direção Econômica</option>
+                    <option value="Cidadânia">Cidadânia</option>
+                    <option value="Meio Ambiente">Meio Ambiente</option>
+                    <option value="Mecânica Básica">Mecânica Básica</option>
+                    <option value="Primeiros Socorros">Primeiros Socorros</option>
+                </select>
+            </div>
+
+            <div class="group-row">
+                <div class="field">
+                    <label>Qtd. de Turmas:</label>
+                    <input type="number" id="qtdTurmas" min="1" value="1">
+                </div>
+                <div class="field">
+                    <label>Alunos por Turma:</label>
+                    <input type="number" id="qtdAlunos" min="1" value="1">
+                </div>
+            </div>
+
+            <div class="group-row">
+                <div class="field">
+                    <label>Valor p/ Aluno (R$):</label>
+                    <input type="number" id="valorHora" step="0.01" placeholder="0,00" required>
+                </div>
+                <div class="field">
+                    <label>Imposto (%):</label>
+                    <input type="number" id="imposto" value="0">
+                </div>
+            </div>
+
+            <button type="button" class="btn-gerar-link" onclick="gerarProposta()">GERAR PROPOSTA PROFISSIONAL</button>
+        </form>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
